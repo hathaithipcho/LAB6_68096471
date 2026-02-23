@@ -1,0 +1,188 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Kanit', sans-serif;
+    line-height: 1.6;
+    color: #4a4a4a;
+    background-color: #fdfaf7; 
+    overflow-x: hidden; 
+}
+
+/* 1. Sticky Navigation */
+.navbar {
+    position: sticky;
+    top: 0;
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 8%;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #ffd9e3;
+    letter-spacing: 1px;
+}
+
+.nav-links { display: flex; list-style: none; }
+.nav-links li { margin-left: 20px; }
+.nav-links a {
+    text-decoration: none;
+    color: #666;
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+.nav-links a:hover { color: #fdcddb; }
+
+/* 2. Banner (ปรับให้เล็กลงและสว่างสไตล์มินิมอล) */
+.banner {
+    height: 35vh; /* ลดจาก 50vh */
+    background: linear-gradient(rgba(255,255,255,0.4), rgba(255,255,255,0.4)), 
+                url('pic/1ae5247478663b1037ac200c808f8173.jpg');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #ffd3e4;
+}
+
+.banner h1 {
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    text-shadow: 1px 1px 10px rgba(255,255,255,0.8);
+    background: rgba(255, 255, 255, 0.6);
+    padding: 10px 30px;
+    border-radius: 50px;
+}
+
+/* 3. ส่วนหัวข้อหลัก */
+.main-heading {
+    text-align: center;
+    padding: 40px 0 10px;
+}
+
+.main-heading h2 {
+    font-size: 1.5rem;
+    color: #d4a373;
+}
+
+/* --- 4. Layout ซ้าย-ขวา --- */
+.main-content-wrapper {
+    padding: 20px 8%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.container-flex {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+/* Sidebar ด้านซ้าย */
+.sidebar {
+    flex: 0 0 250px; /* ล็อกความกว้าง sidebar */
+    position: sticky;
+    top: 90px;
+}
+
+.sidebar-box {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+    border: 1px solid #fceef0;
+}
+
+.sidebar-box h3 { color: #d4a373; font-size: 1.1rem; margin-bottom: 15px; }
+.sidebar-box ul { list-style: none; }
+.sidebar-box ul li { margin-bottom: 8px; }
+.sidebar-box ul li a { text-decoration: none; color: #888; font-size: 0.9rem; transition: 0.3s; }
+.sidebar-box ul li a.active, .sidebar-box ul li a:hover { color: #ff8fab; font-weight: bold; }
+
+.announcement h4 { color: #ff8fab; margin-bottom: 5px; }
+.announcement p { font-size: 0.85rem; color: #999; line-height: 1.4; }
+
+/* Content ด้านขวา (Gallery) */
+.gallery-content {
+    flex: 1;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 รูปต่อแถวเพื่อให้ดูจุ๋มจิ๋ม */
+    gap: 15px;
+}
+
+.gallery-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.3s ease;
+}
+
+.img-box {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border-radius: 12px;
+    border: 3px solid #fff;
+    box-shadow: 0 5px 15px rgba(255, 182, 193, 0.1);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: 0.5s ease;
+}
+
+.gallery-item:hover { transform: translateY(-5px); }
+.gallery-item:hover img { transform: scale(1.1); }
+
+.caption {
+    margin-top: 8px;
+    font-size: 0.75rem;
+    color: #888;
+}
+
+/* 5. Contact Form */
+.contact-section { padding: 60px 8%; background-color: #fff9fb; text-align: center; }
+.contact-container {
+    max-width: 500px; margin: 0 auto; background: white; padding: 30px;
+    border-radius: 20px; box-shadow: 0 10px 30px rgba(255, 182, 193, 0.1); border: 2px dashed #ffc2d1;
+}
+.contact-container input, .contact-container textarea {
+    width: 100%; padding: 12px; margin-bottom: 10px; border: 1px solid #ffe5ec; border-radius: 10px; font-family: 'Kanit', sans-serif;
+}
+
+/* 6. Footer & Back to Top */
+.site-footer { background-color: #ffc2d1; color: #fff; text-align: center; padding: 30px; }
+.social-links a { color: white; text-decoration: none; margin: 0 5px; font-size: 0.8rem; }
+#backToTop { position: fixed; bottom: 20px; right: 20px; width: 40px; height: 40px; background-color: #ff8fab; color: white; border-radius: 50%; display: flex; justify-content: center; align-items: center; text-decoration: none; z-index: 1000; transition: 0.3s; }
+#backToTop:hover { transform: scale(1.1); background-color: #fb6f92; }
+.btn-hover { background-color: #ff8fab; color: white; padding: 10px 20px; border: none; border-radius: 20px; cursor: pointer; transition: 0.3s; }
+.btn-hover:hover { transform: scale(1.05); background-color: #fb6f92; }
+
+/* --- Responsive --- */
+@media (max-width: 900px) {
+    .container-flex { flex-direction: column; }
+    .sidebar { width: 100%; position: static; flex: none; }
+    .gallery { grid-template-columns: repeat(2, 1fr); }
+}
